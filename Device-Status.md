@@ -8,4 +8,4 @@ DeviceStatusCommand command = new DeviceStatusCommand(status);
 
 String result = client.executeCommand(command);
 ```
-For more infomation regarding to the device status command, see also the [import engine documentation](https://eadvantage.siemens.com/ieg/docs/ieg2.jsp#devicestatus).
+The `DeviceStatusCommand` class sets `,` as delimiter in the constructor. In tests, using `;` as delimiter didn't work (even if the delimiter is set in the command file header). For more infomation regarding to the device status command, see also the [import engine documentation](https://eadvantage.siemens.com/ieg/docs/ieg2.jsp#devicestatus).
