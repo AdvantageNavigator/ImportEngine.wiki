@@ -1,5 +1,8 @@
 Welcome to the ImportEngine wiki!
 
+* [[Quickstart guide]]
+* [[Import engine: known issues]]
+
 ### Command examples
 * [[Device Status]]
 * [[Device Configuration]]
