@@ -14,7 +14,7 @@ The first line creates a new keystore including a certificate with the alias `fo
 keytool -list -v -keystore keystore.jks
 ```
 
-To import a certificate to the keystore, use the following command:
+To import a trusted CA root certificate to the keystore, use the following command:
 
 ```
 keytool -import -trustcacerts -alias root -file certificate.crt -keystore keystore.jks
