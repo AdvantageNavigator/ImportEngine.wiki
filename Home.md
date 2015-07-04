@@ -2,6 +2,7 @@ Welcome to the ImportEngine wiki!
 
 * [[Quickstart guide]]
 * [[Import engine: known issues]]
+* [[Apache HTTP Components]]
 
 ### Command examples
 * [[Device Status]]
