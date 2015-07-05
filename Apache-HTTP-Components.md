@@ -29,3 +29,23 @@ To import a PEM certificate, the file must be converted to a DER file first:
 ```
 openssl x509 -outform der -in certificate.pem -out certificate.der
 ```
+## Use keystore for HTTPS
+The following code snippet shows how to use a Java keystore for server validation:
+
+```java
+String URL = "https://eadvantage.siemens.com/";
+		
+KeyStore trustStore = KeyStore.getInstance(KeyStore.getDefaultType());
+FileInputStream stream = new FileInputStream("keystore.jks");
+trustStore.load(stream, "secret_password".toCharArray());
+		
+SSLContext context = SSLContexts.custom().loadTrustMaterial(trustStore).build();
+SSLConnectionSocketFactory factory = new SSLConnectionSocketFactory(context);
+		
+CloseableHttpClient client = HttpClients.custom().setSSLSocketFactory(factory).build();
+HttpGet httpget = new HttpGet(URL);
+		
+CloseableHttpResponse response = client.execute(httpget);
+System.out.println("Got response: " + response.toString());
+```
+If the Java keystore doesn't contain a valid certificate for validating the server, an `SSLException` will be thrown when executing the HTTP request.
