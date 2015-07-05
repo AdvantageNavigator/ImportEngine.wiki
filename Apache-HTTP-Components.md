@@ -19,3 +19,13 @@ To import a trusted CA root certificate to the keystore, use the following comma
 ```
 keytool -import -trustcacerts -alias root -file certificate.crt -keystore keystore.jks
 ```
+
+To add a non-CA certificate to the keystore, use the following command:
+
+```
+keytool -importcert -file certificate.cer -keystore keystore.jks -alias "Alias"
+```
+To import a PEM certificate, the file must be converted to a DER file first:
+```
+openssl x509 -outform der -in certificate.pem -out certificate.der
+```
