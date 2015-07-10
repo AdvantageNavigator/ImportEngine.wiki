@@ -17,6 +17,7 @@ command.setOptionalColumns(true, false, false);
 
 String result = client.executeCommand(command);
 ```
+**Note:** a single meter reading command should not contain more than 5000 meter readings. The user of the library is responsible for creating more meter reading commands to devide a larger amount of readings if necessary.
 
 ### Optional columns
 Meter readings may include the optional columns `qualityAttribute`, `description` and `beginDate`. In the upload file, optional columns are introduced in the header with the statement `optionalColumnList=`. Note that this statement must contain at least one optional column name. Otherwise, the import engine cannot parse the command file.
@@ -26,7 +27,7 @@ Each meter reading can contain one or more of these optional colums. The method 
 | Optional column | Default value |
 |-----------------|---------------|
 | Quality attribute | Good, Automatic value (33) |
-| Description | "" (empty string) |
+| Description | empty string ("") |
 | Begin date | set equal to time stamp |
 
 ### Quality attributes
