@@ -1,5 +1,7 @@
 Within the `ImportEngine` library, Apache HTTP Components is used for data transfer to the Advantage Navigator import engine (see [https://hc.apache.org/](https://hc.apache.org/) for details). This wiki page shows how to handle the certificates for a secure data transmission.
 
+**Note:** The library contains a keystore with the VeriSign's CA certificate for the Advantage Navigator communication. This wiki page explains some basic concepts that don't have to be performed when using the library.
+
 ## Create a keystore and import certificate
 To create an empty Java keystore, execute the following lines in a command windows:
 
