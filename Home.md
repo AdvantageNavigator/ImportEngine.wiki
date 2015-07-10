@@ -1,5 +1,6 @@
 Welcome to the ImportEngine wiki!
 
+* [[Deploy library to local repository]]
 * [[Quickstart guide]]
 * [[Import engine: known issues]]
 * [[Apache HTTP Components]]
